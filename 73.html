@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Akriti - My Heart in Code 🧸💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --primary: #ff75a0;
+            --secondary: #4ecdc4;
+            --whatsapp: #25D366;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; height: 100%; 
+            background: radial-gradient(circle at center, #fff5f7 0%, #fecfef 100%);
+            color: #333; 
+            font-family: 'Outfit', sans-serif; overflow: hidden; 
+        }
+
+        .universe {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+        }
+
+        .orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(60px); opacity: 0.5;
+            animation: floatOrb 20s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.2); }
+            66% { transform: translate(-20px, 20px) scale(0.8); }
+        }
+
+        .floating-item {
+            position: absolute; pointer-events: none;
+            animation: float 6s infinite ease-in-out;
+            z-index: 1; opacity: 0.8;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .glass { 
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.4); 
+            border-radius: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(255, 117, 160, 0.25);
+        }
+
+        .stage {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            padding: 2rem;
+        }
+
+        .stage.active { display: flex; animation: fadeIn 0.8s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .photo-frame {
+            width: 280px; height: 350px;
+            border: 8px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .photo-frame:hover { transform: rotate(0deg) scale(1.05); }
+
+        .btn-premium {
+            background: linear-gradient(45deg, #ff75a0, #ffb199);
+            color: white; padding: 1rem 3rem;
+            border-radius: 50px; font-weight: 700;
+            transition: 0.3s all;
+            box-shadow: 0 10px 20px rgba(255, 117, 160, 0.3);
+            border: none; cursor: pointer;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 117, 160, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white; padding: 1rem 2rem;
+            border-radius: 50px; font-weight: 700;
+            transition: 0.3s all;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+
+        .page-title {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(to right, #ff4d6d, #ff75a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .click-heart {
+            position: fixed; color: #ff4d6d;
+            pointer-events: none; animation: heartFly 1s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes heartFly {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -150%) scale(1.5); opacity: 0; }
+        }
+
+        .letter-text {
+            font-size: 1.05rem; line-height: 1.7;
+            max-height: 48vh; overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+            text-align: left;
+            padding: 0 10px;
+        }
+    </style>
+</head>
+<body onclick="spawnHeart(event)">
+
+    <div class="universe">
+        <div class="orb w-96 h-96 bg-pink-200 top-[-10%] left-[-10%]"></div>
+        <div class="orb w-80 h-80 bg-teal-100 bottom-[-10%] right-[-10%]" style="animation-delay: -5s;"></div>
+    </div>
+
+    <div class="floating-item text-4xl" style="top: 10%; left: 10%;">🧸</div>
+    <div class="floating-item text-4xl" style="top: 20%; right: 15%; animation-delay: 2s;">💖</div>
+    <div class="floating-item text-4xl" style="bottom: 15%; left: 15%; animation-delay: 4s;">🌸</div>
+
+    <!-- Stage 1: Intro -->
+    <section id="stage1" class="stage active">
+        <div class="photo-frame bg-gray-200 overflow-hidden mb-8">
+            <img src="C:\Users\LAKSHYA KUMAR\Desktop\lakshya important documents\1.jpg" 
+                 class="w-full h-full object-cover" alt="Akriti">
+        </div>
+        <h1 class="page-title text-7xl md:text-9xl mb-4">Akriti</h1>
+        <p class="text-xl md:text-2xl font-light mb-10 text-gray-600 italic">"Every heart has a story, mine belongs to you..."</p>
+        <button onclick="nextStage(2)" class="btn-premium text-lg">Open My Heart 💌</button>
+    </section>
+
+    <!-- Stage 2: Apology -->
+    <section id="stage2" class="stage">
+        <div class="glass max-w-2xl w-full p-8 md:p-12 text-center">
+            <h2 class="page-title text-5xl mb-6">I'm Sorry...</h2>
+            <div id="letter1-content" class="letter-text text-gray-700 whitespace-pre-line"></div>
+            <div class="mt-8">
+                <button onclick="nextStage(3)" class="btn-premium">Continue...</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 3: Love -->
+    <section id="stage3" class="stage">
+        <div class="glass max-w-2xl w-full p-8 md:p-12 text-center relative">
+            <div class="absolute -top-6 -right-6 text-6xl">💝</div>
+            <h2 class="page-title text-5xl mb-6">My Promise</h2>
+            <div id="letter2-content" class="letter-text text-gray-700 whitespace-pre-line"></div>
+            
+            <div class="mt-8 flex flex-col items-center gap-4">
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button onclick="loveExplosion()" class="btn-premium">For Akriti, Always ✨</button>
+                    <button onclick="toggleMusic()" id="musicBtn" class="px-8 py-3 rounded-full border-2 border-pink-300 text-pink-500 font-bold hover:bg-pink-50 transition-all">
+                        🎵 Play Music
+                    </button>
+                </div>
+                
+                <hr class="w-1/2 border-pink-100 my-2">
+                
+                <a href="https://wa.me/918448045669?text=I%20read%20your%20message%20MANAN...I LOVE YOUUUUUUU%20❤️" 
+                   target="_blank" 
+                   class="btn-whatsapp">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    Message me on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <audio id="loveMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+
+    <script>
+        const sorryMessage = `akriti i am truly sorry for everything i did and for the pain i caused you i know my mistakes hurt you more than i ever understood in that moment and i regret it deeply not a single day passes where i dont think about how i should have been better for you\n\nyou deserved honesty care and consistency from me and i failed at that and i take full responsibility for it i just want you to know that my feelings for you are real and strong and i hate the fact that my actions made you doubt that\n\ni am working on myself seriously changing my mindset my behaviour and the way i handle things because i never want to hurt you like that again you mean too much to me and i am really sorry for risking something so special i wont repeat those mistakes again i will make sure my actions reflect my words and i will do everything it takes to rebuild the trust i broke`;
+
+        const loveMessage = `akriti i need you to feel this not just read it i truly love you in a way that is real and deep and constant not something temporary not something that fades with time you are always on my mind in the smallest moments in the quietest thoughts and even when i dont say it properly my heart is always choosing you again and again\n\nthe way you matter to me is different you are not just someone i like you are someone i feel connected to someone whose presence actually changes my mood my day my whole world i feel safe with you i feel complete with you and losing you is something i genuinely fear because you are not replaceable to me\n\ni know my mistakes made things look different but my feelings for you never changed not even for a second i love you with all the honesty i have and i am proving it to myself every day by becoming better by learning how to treat you the way you deserve you are important to me in ways i cant even fully express and i just want you to believe this one thing that my love for you is real it is strong and it is only for you`;
+
+        function nextStage(n) {
+            document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+            document.getElementById('stage' + n).classList.add('active');
+            
+            if(n === 2) typeWriter('letter1-content', sorryMessage);
+            if(n === 3) typeWriter('letter2-content', loveMessage);
+        }
+
+        function typeWriter(id, text) {
+            const el = document.getElementById(id);
+            el.innerHTML = "";
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    el.scrollTop = el.scrollHeight; // Auto-scroll as it types
+                } else {
+                    clearInterval(timer);
+                }
+            }, 30);
+        }
+
+        function spawnHeart(e) {
+            const heart = document.createElement('div');
+            heart.classList.add('click-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        }
+
+        function loveExplosion() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff75a0', '#4ecdc4', '#ffffff']
+            });
+        }
+
+        function toggleMusic() {
+            const m = document.getElementById('loveMusic');
+            const btn = document.getElementById('musicBtn');
+            if (m.paused) {
+                m.play();
+                btn.innerHTML = "⏸ Pause Music";
+            } else {
+                m.pause();
+                btn.innerHTML = "🎵 Play Music";
+            }
+        }
+    </script>
+</body>
+</html>
